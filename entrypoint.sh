@@ -1360,7 +1360,10 @@ config_file_xray() {
         },
         (if $udp_tproxy_enabled then
           {
+            # Не wildcard: иначе ferrum (0.30.0) видит клиента как
+            # ::ffff:a.b.c.d и не может отправить ему UDP-ответ с IPv4-сокета.
             tag:"all-in-udp",
+            listen:"127.0.0.1",
             port:12346,
             protocol:"dokodemo-door",
             settings:{network:"udp",followRedirect:true},
